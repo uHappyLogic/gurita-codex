@@ -9,7 +9,7 @@ Answers an informational question about the named mission, grounded in the real 
 
 Use it to look back ("how did the onboarding section end up covering setup?", "where did we put the troubleshooting steps?"), to take stock ("what's left in this mission, and why is it ordered that way?", "what has this mission changed so far?"), or to pull up relevant context on demand before deciding what to do next.
 
-When the answer surfaces a concrete next step, this skill names the right Gurita skill and offers to hand off (step 4) — but it stops there, never doing that skill's work here.
+When the answer surfaces a concrete next step, this skill shows the step it proposes, the Gurita skill and the arguments it would be given, asks for approval, and on approval invokes that skill itself in the same session (step 4) — the work is then that skill's, and this skill itself still edits no file.
 
 ## Usage
 
@@ -56,6 +56,8 @@ In parallel, as independent tool calls, so the answer rests on the real state ra
 
   It prints one tab-separated line at column 0 for each mission, live or finished, that changed PATH or whose scope overlaps it (`live` or `finished`, the finish date or `-` for a live one, the mission's path, and its title; the live ones first, then the finished ones newest first), with its summary bullets, or a live one's goal, and its tasks that changed PATH indented beneath it. A finished mission, its directory removed, resolves under no `--mission`, so it is answered from this read, scoped as wide as `.` when nothing narrower lists it.
 
+Right after the `AGENTS.md` read, follow `${PLUGIN_ROOT}/shared/directed-read-procedure.md` for the directions `AGENTS.md` gives, holding what the directed documents say beside what you hold from `AGENTS.md`. This is a fixed step of every invocation, whatever the question, and not one of the reads left below to what the question needs: follow it once here, before step 2 reads any live deliverable, with the area the question concerns as its AREA, or, for an orientation given with no question, the part of the project the mission's goal reaches. Then follow it again whenever a follow-up question concerns a further area whose directed documents this run has not yet read, with that area as AREA, before you answer it. Each area's directed documents are read at most once in a run. When `AGENTS.md` states no such direction, each of these reads finds nothing to follow and the run goes on exactly as the rest of this skill states.
+
 If the `tasks` call or a `record` call fails, tell the user in prose that the completed-task read or the record read failed, quoting its one `Error: <reason>` line from stderr verbatim, and carry on from the other reads and the live deliverables, printing no fixed line.
 
 Read only what the question needs — a "what's left?" question barely touches `requirements.md`; a "how did task X turn out?" question leans hard on the completed tasks the `tasks` call lists and the live deliverables. Don't read everything reflexively.
@@ -75,13 +77,28 @@ Open with the answer, not a recap of the question or a tour of what you read. Be
 
 Keep it tight. A thorough first answer is fine when the question is broad; follow-ups should be short. Continue the conversation as the user probes, re-grounding in the files each time rather than repeating your first reply.
 
-### 4. Hand off when a concrete next action surfaces
+### 4. Propose a next step when one surfaces, ask for approval, and invoke it
 
-Answering often reveals a next step. When it does, name the right skill and offer to invoke it — then let the user decide. The handoff is an offer, not the goal, and **this skill performs none of these actions itself**:
+Answering often reveals a next step. When it does, show the step you propose: what it is, then the skill and the arguments it would be given, written as that skill's usage reads, `<path>` the mission path this run was given, exactly as step 0 resolved it. The proposal is an offer, not the goal, and **this skill does none of that skill's work itself**:
 
-- The question is really an undecided design trade-off to deliberate and record → `/discuss-open-question <title>`.
-- The answer exposes a bug, gap, or "we should also…" worth tracking → `/submit-task` if it's already clear, `/discuss-new-task` if it needs shaping first.
-- The user wants to reshape what the mission is even aiming at → `/discuss-mission-goal`.
-- The user decides to actually do a pending task → `/complete-task <name>`.
+**Proposed next step:**
+> <one or two sentences naming the step and what in the answer points at it.>
+>
+> `/<skill> <arguments>`
 
-If no clear next action emerged, don't manufacture one. Plenty of questions just want an answer.
+The step decides the skill and its arguments:
+
+- The question is really an undecided design trade-off to deliberate and record → `/discuss-open-question --mission <path> <Short Title>`, `<Short Title>` the `id` of the `<open-question>` block in `<MISSION_DIR>/open_questions.xml` that holds it.
+- The answer exposes a bug, gap, or "we should also…" worth tracking → `/submit-task --mission <path> <issue description>` if it's already clear, `/discuss-new-task --mission <path> <issue description>` if it needs shaping first, `<issue description>` the issue as the answer brought it out.
+- The user wants to reshape what the mission is even aiming at → `/discuss-mission-goal <overall_goal_description>`, `<overall_goal_description>` the aim as the user put it.
+- The user decides to actually do a pending task → `/complete-task --mission <path> <task name>`, `<task name>` that task's `##` heading in `<MISSION_DIR>/TASKS_TODO.md`.
+
+Right after the proposal, ask one question for its approval, offering two choices in this order: first the approval, labelled like `Approve and invoke it`, then the decline, `Stop here, invoke nothing`. A change to the step, the skill, or its arguments comes as free text, never as a third choice. Ask it in plain text as the close of your reply, calling no user-input tool, and end your turn there: the question, then the two choices as a numbered list in their order, then one line inviting any other reply as a change to what is proposed. The user's next message is the answer: a reply choosing the first choice is the approval, one choosing the second the decline, and any other reply the change it asks for.
+
+- **Approval** — invoke the proposed skill, written exactly as the approved proposal shows it. Invoke it yourself by reading, through a shell command, the `SKILL.md` file the session's skill list gives for `gurita:<skill>`, the skill `/<skill>` names, then following that text in this same session as the skill invoked with the arguments written after its name, running its tools through shell commands. Ask nothing about what comes after it: what follows is that skill's own run.
+- **Decline** — end the conversation there, invoking nothing and writing nothing.
+- **A change** — apply it to the step, the skill, or its arguments, then show the proposal again and ask the same question again.
+
+If no clear next step emerged, don't manufacture one: show no proposal, ask no question, and invoke nothing. Plenty of questions just want an answer.
+
+A headless run, with no one to answer, ends once the proposal is printed: nothing is invoked, and no line is added after it.

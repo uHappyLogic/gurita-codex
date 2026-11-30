@@ -65,6 +65,14 @@ Read the workspace root `AGENTS.md` and hold in context:
 - Available tools — what tools exist and what they are for.
 - How work is verified as done — the checks that confirm a deliverable meets its bar.
 
+Right after that read, follow `${PLUGIN_ROOT}/shared/directed-read-procedure.md` for the
+directions `AGENTS.md` gives, holding what the directed documents say beside what you hold
+from `AGENTS.md`. Follow it here once for each file the task names up front, with that
+file as its AREA: what the directed documents say for those areas is input to the acceptance bar
+you derive below and may fix a criterion of it. Step 3 follows it for the rest. When
+`AGENTS.md` states no such direction, each of these reads finds nothing to follow and the
+run goes on exactly as the steps below state.
+
 Read `<MISSION_DIR>/requirements.md` and hold in context the mission's goal, its
 relevant starting state, and its recorded decisions. This is what tells you what "done"
 means for this task beyond the brief's own sentences — a decision recorded there is binding
@@ -83,11 +91,11 @@ task's verified bar indented beneath it, and `show` takes the mission path exact
 line's third field prints it. Take the read for each file the task edits rather than creates
 whose shape you judge `requirements.md` does not explain, only this mission's goal, relevant
 starting state, and recorded decisions counting as an explanation and never what
-`AGENTS.md` says about the file, however fully it gives the reason. Deleting, renaming,
-or moving a file that already exists counts as editing it, and the read on it is taken on the
-path the file has before the task, since the history follows no rename. Take it here for the
-files the task names up front: what it surfaces is input to the bar you derive next and may fix
-a criterion. Step 3 takes it for the rest.
+`AGENTS.md`, or any document it directs this procedure to, says about the file, however
+fully it gives the reason. Deleting, renaming, or moving a file that already exists counts as
+editing it, and the read on it is taken on the path the file has before the task, since the
+history follows no rename. Take it here for the files the task names up front: what it surfaces
+is input to the bar you derive next and may fix a criterion. Step 3 takes it for the rest.
 
 A failed call of the read, the `tasks` call or a `show` follow-up, whatever the reason (a `-` in
 the mission-path field, which `show` refuses, included), is the read not taken rather than a
@@ -145,6 +153,13 @@ deliverable in the project and building against what is really there. Since task
 order, the deliverable is the contract; a name recalled from another task's description is
 not.
 
+**Take the directed read before an edit reaches a new area.** The first time your edits reach a
+file in an area whose directed documents this run has not yet read — reaching a file meaning
+creating, editing, deleting, renaming, or moving it, as the running list below counts paths —
+follow `${PLUGIN_ROOT}/shared/directed-read-procedure.md` with that file as its AREA, as step 2
+states it, before you make that change. What the directed documents say shapes how you make the
+edit only: the acceptance bar stays exactly as step 2 derived it and is never re-derived on it.
+
 **Take the past-work read before an edit step 2 did not take it for.** When your edits reach an
 existing file beyond those the task names up front — to edit, delete, rename, or move it — and
 `requirements.md` does not explain its shape, take the past-work read on it, as step 2 states
@@ -165,6 +180,19 @@ carrying out the task, keep an explicit running list of those paths — a delete
 and both the old and the new path of a renamed or moved file — recorded as each change is
 made, never reconstructed afterwards by diffing the working tree. This recorded set is the
 task's real change set.
+
+**Record lasting knowledge with the change when the project directs it.** When
+`AGENTS.md` directs that lasting knowledge is written in the same change that makes it
+true, write the knowledge your own change makes true, as part of this task, into the documents
+where the project's directions say such knowledge is recorded. Each document you create or
+edit for it is a touched path like any other: it goes on the running list above, and so into
+the change set your runner's own file records for this task, with no step of its own. Tell
+whether `AGENTS.md` gives such a direction from your own reading of its prose: it counts
+wherever the file directs it, in any wording and under any heading, while a passage that only
+describes documents and directs nothing — a directory list, a link to a documentation folder, a
+note of what a README holds — is not a direction, and neither is a passage you cannot read as
+one: in doubt, it counts as none. When `AGENTS.md` gives no such direction, write no
+knowledge here: recording what the mission made lasting is left to its finish.
 
 **Revise a later queued task after a finding.** When carrying out the task surfaces a finding
 that changes what a later task still queued in `TASKS_TODO.md` should say — a name, path, or

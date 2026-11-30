@@ -1,11 +1,11 @@
 ---
 name: finish-mission
-description: Finish a mission by removing its directory in one commit whose body summarizes its accomplishments, updating AGENTS.md for lasting changes.
+description: Finish a mission by removing its directory in one commit whose body summarizes its accomplishments, recording lasting changes in AGENTS.md or where it directs.
 ---
 
 # finish-mission
 
-Wraps up the mission named by `--mission` — verifies that no open question stands and all tasks are done, composes a summary of what the mission accomplished, and records it as the body of one `Mission-finish: <MISSION_DIR>` commit that removes `<MISSION_DIR>` from the project, together with an update to `AGENTS.md` only if the mission introduced lasting changes to the project's environment context. A mission is finished exactly when its directory is gone: its files stand at the finish commit's parent, the plugin's missions tool's `summary` and `record` queries print the commit's body back as the mission's summary, and reverting the finish commit makes the mission live again. It never invokes `/capture-mission-principle-updates`. Run this when every open question is answered and all tasks are complete.
+Wraps up the mission named by `--mission` — verifies that no open question stands and all tasks are done, composes a summary of what the mission accomplished, and records it as the body of one `Mission-finish: <MISSION_DIR>` commit that removes `<MISSION_DIR>` from the project, together with the edits recording the lasting changes the mission introduced to the project's environment context, if any: each written where `AGENTS.md` directs lasting knowledge to be recorded, and only when the documents there do not already hold it, or into `AGENTS.md` itself when it states no such direction. Edits written under such a direction pass the check the project states for those documents before the commit, and a lasting change no place it states fits is reported, never written. A mission is finished exactly when its directory is gone: its files stand at the finish commit's parent, the plugin's missions tool's `summary` and `record` queries print the commit's body back as the mission's summary, and reverting the finish commit makes the mission live again. It never invokes `/capture-mission-principle-updates`. Run this when every open question is answered and all tasks are complete.
 
 ## Usage
 
@@ -50,12 +50,14 @@ Cannot finish the mission: the following open questions must be resolved first:
 - <Short Title>
 - ...
 
-Run /answer-open-question for each one, then re-run /finish-mission.
+Each listed question must be answered, since a mission is finished only once no open question stands.
 ```
+
+The closing line is the remedy, stated as what must change in the mission: name no skill, no invocation, no shell command, and no re-run beside it.
 
 If the call fails, stop and report it: the fixed line `Cannot finish the mission: the open-question check failed.` first, then its one `Error: <reason>` line from stderr verbatim below it. This `list` call is the whole check — never read `open_questions.xml` to make it yourself.
 
-Then check that `<MISSION_DIR>/TASKS_TODO.md` contains no `##` sections. If tasks remain, stop: print the fixed line `Cannot finish the mission: tasks remain to be completed.` first, then below it the advice to complete them first (or move them to another mission).
+Then check that `<MISSION_DIR>/TASKS_TODO.md` contains no `##` sections. If tasks remain, stop: print the fixed line `Cannot finish the mission: tasks remain to be completed.` first, then below it the remedy, stated as what must change and naming no skill, invocation, shell command, or re-run: the remaining tasks must be completed or moved to another mission.
 
 ### 4. Compose the completion summary
 
@@ -78,18 +80,29 @@ Then compose the finish commit's body from it, in exactly this shape: the title 
 
 The body is the mission's record, which the missions tool prints back, so it holds nothing else: no heading marker, number, date, or path. A trailing trailer block (one paragraph of `Token: value` lines, such as a `Co-Authored-By:` line) is allowed after the bullets, separated from them by one blank line; the missions tool leaves it out of what it prints.
 
-### 5. Update AGENTS.md only for lasting environment-context changes
+### 5. Record lasting environment-context changes where the project directs
 
-Scan the completed tasks and requirements for changes that affect how future missions are worked — new tools now available, new working conventions adopted, new documentation locations, or structural changes to how the project is organized. If any such changes exist, update the relevant section of `AGENTS.md`. Do **not** add a mission history section or accomplishment bullets to `AGENTS.md`.
+Scan the completed tasks and requirements for changes that affect how future missions are worked — new tools now available, new working conventions adopted, new documentation locations, or structural changes to how the project is organized. This test alone decides what counts as a lasting change: what `AGENTS.md`, or any document it directs to, says the project's documents hold only chooses where a change is written, and never widens or narrows what counts.
 
 If nothing in the mission changes the project's environment context or structure, skip this step entirely.
+
+If any such changes exist, read `AGENTS.md` at the workspace root and tell whether it states where lasting knowledge is recorded, from your own reading of its prose: such a direction counts wherever the file gives it, in any wording and under any heading, while a passage that only describes documents and directs nothing — a directory list, a link to a documentation folder, a note of what a README holds — is not a direction, and neither is a passage you cannot read as one: in doubt, it counts as none.
+
+- **When it states no such direction**, update the relevant section of `AGENTS.md`.
+- **When it states one**, read, as they stand at this finish, the documents at the places it states that each change could go to, and leave unrecorded every change they already hold, whether a task of this mission wrote it there with the change that made it true or it stood there before. Write each remaining change into the place the direction states for knowledge of its kind, `AGENTS.md` itself included when it is one of those places. When a change's destination is unclear among the places the direction states, pick the one that fits the change best by your own judgment. When no place the direction states fits a change, leave it unrecorded and write it into no file, `AGENTS.md` included, holding it as an unplaced change for step 7 to report; the mission finishes all the same. As you write, follow every rule the project states for the documents you edit, in `AGENTS.md` or in those documents themselves, such as the form they keep, the parts they hold, or a size limit.
+
+Do **not** add a mission history section or accomplishment bullets to `AGENTS.md` or to any other document this step edits.
+
+**Record the paths you edit.** Keep an explicit running list of every path this step edits, a document it creates included, each written as its path from the workspace root and added as its edit is made, never reconstructed afterwards by diffing or inspecting the tree. The list stays empty when this step is skipped or edits nothing. It is the whole set step 6 commits beside the removal.
+
+**Run the project's check on the edited tree.** When you wrote under a direction, the running list is not empty, and the project states a check for the documents you edited (a command, test, or script that `AGENTS.md` or one of those documents names as verifying them), run that check before step 6, its exit status deciding whether it passed. When it passes, go on to step 6. When it fails, revise your own edits to repair what its output reports, for example by compressing the text you added, changing no text this step did not write, and run the check once more. When that second run passes, go on to step 6. When it fails too, stop before step 6, committing nothing and leaving your edits uncommitted in the working tree: print the fixed line `Cannot finish the mission: the knowledge-document check failed.` first, then that run's output below it, as the check printed it. When you wrote under no direction, edited nothing, or the project states no such check, go on to step 6 with no check run.
 
 ### 6. Commit the finish
 
 Read and follow the shared commit procedure at `${PLUGIN_ROOT}/shared/commit-procedure.md`, running its one commit-tool command yourself as this step's one git tool call. Supply it these four inputs:
 
 - **REMOVALS** — `<MISSION_DIR>`, exactly as resolved, trailing slash included: the commit tool removes the mission's directory and records the removal in the same commit.
-- **PATHS** — `AGENTS.md` **only on passes where step 5 actually edited it**, and otherwise none, the commit then recording the removal alone. This conditional inclusion is keyed on whether this skill's step 5 edited the file — decided as the edit is (or is not) made, never by diffing or inspecting content.
+- **PATHS** — **every path on step 5's running list**, each written out in full as its own argument, and none when the list is empty, the commit then recording the removal alone. This set is exactly the list step 5 kept as its edits were made — never found by diffing or inspecting content.
 - **SUBJECT** — `Mission-finish: <MISSION_DIR>`, the path exactly as resolved, trailing slash included.
 - **BODY** — the body step 4 composed.
 
@@ -97,15 +110,23 @@ The commit tool runs the dirty-own-path guard, the removal, the path-scoped stag
 
 ### 7. Confirm
 
-On the success path, print exactly one fixed terse status line and nothing else:
+On the success path, when step 5 left no unplaced change, print exactly one fixed terse status line and nothing else:
 
 ```
 Mission finished.
 ```
 
-Do not restate the mission name, the tasks-completed count, the accomplishment bullets written into the commit body, the removal, any `AGENTS.md` sections touched, or the commit. Do not print any next-step or handoff pointer.
+When step 5 left any unplaced change, print this fixed line in its place first, then below it each unplaced change as one `- ` bullet saying what the change is, for the user to place by hand, and nothing else:
 
-If step 6's commit tool printed `Nothing committed — none of the paths changed.` (the pass changed no files, so nothing was committed), do not print the terse success line. Instead print this one fixed no-op line and nothing else:
+```
+Mission finished — lasting changes left unplaced.
+- <unplaced change>
+- ...
+```
+
+Do not restate the mission name, the tasks-completed count, the accomplishment bullets written into the commit body, the removal, any document or section step 5 edited, or the commit. Do not print any next-step or handoff pointer.
+
+If step 6's commit tool printed `Nothing committed — none of the paths changed.` (the pass changed no files, so nothing was committed), do not print either success line. Instead print this one fixed no-op line and nothing else:
 
 ```
 Nothing to finish — no changes to commit.
