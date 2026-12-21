@@ -19,7 +19,7 @@ This repository is the Codex distribution of [Gurita](https://github.com/uHappyL
 
 ## Installation
 
-Gurita has two runtime prerequisites: **git**, with your project root inside a git work tree that every skill commits into, and a **Python 3.9 or later** interpreter that answers as `python3` on your PATH. The skills drive the plugin's stdlib-only Python tools with it (no packages to install), and `$gurita:define-mission-goal` checks both each time it defines a mission, git first, stopping with the remedy before anything is written when either is missing.
+Gurita has two runtime prerequisites: **git**, with your project root inside a git work tree that every skill commits into, and a **Python 3.9 or later** interpreter that answers as `python3` on your PATH. The skills drive the plugin's stdlib-only Python tools with it (no packages to install), and `$gurita:discuss-new-mission-idea` checks both each time it opens an idea, git first, stopping with the remedy before anything is written when either is missing.
 
 ### Codex
 
@@ -50,7 +50,7 @@ Run Codex's `/init` to document your project — its domain context, working con
 
 ## Source
 
-Built from [uHappyLogic/gurita](https://github.com/uHappyLogic/gurita) at release tag [`2.2.0`](https://github.com/uHappyLogic/gurita/releases/tag/2.2.0), whose release page carries the notes for this version. The exact source commit this tree was built from is recorded in the body of this repository's `Release: 2.2.0` commit.
+Built from [uHappyLogic/gurita](https://github.com/uHappyLogic/gurita) at release tag [`3.0.0`](https://github.com/uHappyLogic/gurita/releases/tag/3.0.0), whose release page carries the notes for this version. The exact source commit this tree was built from is recorded in the body of this repository's `Release: 3.0.0` commit.
 
 ## License
 
