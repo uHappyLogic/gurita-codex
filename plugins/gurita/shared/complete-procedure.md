@@ -35,6 +35,18 @@ The project being worked on documents its environment in the workspace root `AGE
 how work is verified as done. This procedure reads that file; it never assumes a particular
 kind of work.
 
+## How wide a task checks
+
+**A task checks only what its change could break.** That is the deliverable itself and
+whatever relies on it, told by what each check looks at rather than by where the changed
+files lie. The project's conventions say how work is checked; this says how much of it one
+task checks. Of the checks they name, take those the change could make fail, each narrowed to
+the part that bears on the change where it can be narrowed, and leave out the rest. When in
+doubt whether the change reaches something, take the wider check. A task whose brief is itself
+to check the whole, or a wider part than its own change, checks all that the brief names.
+
+This holds for the bar step 2 derives and for every check steps 3 and 4 make.
+
 ## Procedure
 
 ### 1. Find and read the task
@@ -122,9 +134,10 @@ criterion must be an observable property of a deliverable — something you can 
 reading an artifact, running a named command, or inspecting the project — not a restatement
 of the intent. Cover what the description asks for and nothing wider: the bar is the task's
 definition of done, so it must not import scope the task did not ask for, and it must not
-drop a "how it would be verified" clause the description states. Where the bar depends on
-something a prior task produced, read that live deliverable now and let what it actually
-contains — its real names, structure, and values — fix the criterion.
+drop a "how it would be verified" clause the description states. A criterion that
+asks for a check to pass asks for it only as wide as "How wide a task checks" above sets.
+Where the bar depends on something a prior task produced, read that live deliverable now and
+let what it actually contains — its real names, structure, and values — fix the criterion.
 
 Hold that derived bar in context verbatim. It is the gate step 4 checks against and the
 record step 5 hands to your runner, so it must not drift between here and there.
@@ -172,8 +185,8 @@ target; whatever satisfies it faithfully is correct. Do not pause to widen scope
 requirements the task did not ask for.
 
 **After creating or modifying any file**, follow the finishing conventions documented in
-`AGENTS.md`. At minimum, apply the project's way of verifying the change and fix any
-problems before continuing.
+`AGENTS.md`. At minimum, apply the project's way of verifying the change, as wide as
+"How wide a task checks" above sets, and fix any problems before continuing.
 
 **Record the paths you touch.** As you create, edit, delete, rename, or move each file while
 carrying out the task, keep an explicit running list of those paths — a deleted file's path,
@@ -229,10 +242,10 @@ again.
 Take the acceptance bar you derived in step 2 and verify the deliverable against it,
 criterion by criterion, however the project's conventions define done. If `AGENTS.md`
 documents a done-verification convention (a check, review, or command that confirms work is
-complete), apply it. When it defines no such convention, fall back to direct inspection of
-the deliverable against the derived bar, checking it criterion-by-criterion using whatever
-means each criterion itself names — read the artifact, or run a command only where a
-criterion specifies one.
+complete), apply it, as wide as "How wide a task checks" above sets. When it defines no such
+convention, fall back to direct inspection of the deliverable against the derived bar,
+checking it criterion-by-criterion using whatever means each criterion itself names — read
+the artifact, or run a command only where a criterion specifies one.
 
 For each criterion:
 
@@ -242,6 +255,16 @@ For each criterion:
 - MCP-based criteria: use the relevant MCP tool documented in `AGENTS.md`.
 
 Do not proceed to step 5 until every criterion passes.
+
+**Correct what a mission's closing check finds within this task.** When the task is the check of
+the mission's whole, all its work taken together, every finding of that check is this task's own
+work, whatever its size and whichever task's work it lies in. Correct it as step 3 has any
+change made, its reads and the running list of touched paths included, then make the check
+again, and go on so, with no limit on the rounds, until it finds nothing. Correcting a finding
+is no widening of the task's scope, and a finding never becomes a new task on the mission's
+list. Only when a finding cannot be corrected at all, stop: do not go on to step 5, so that the
+task stays in `TASKS_TODO.md` and the mission stays open, and report the finding and why it
+cannot be corrected, in the way your runner reports a task it could not complete.
 
 ### 5. Remove the task from the list and hand on its bar
 

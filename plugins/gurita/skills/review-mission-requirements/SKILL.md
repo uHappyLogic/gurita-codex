@@ -54,7 +54,7 @@ The required leading `--mission <path>` names the mission by its repo-relative p
 
 `## Noted contradictions` is present only while a note stands: a single-question answer skill inserts the heading with its first note, and step 4 of this pass turns each note into an open question or drops it, deleting the heading with the last note.
 
-The open questions live beside it in `<MISSION_DIR>/open_questions.xml` — one `<open-question id="Short Title">` block per question under a single root, each holding a `<question>` child and, once the recommend sweep has annotated it, `<alternative>`, `<applied-principle>`, `<depends-on>`, and `<recommendation>` children. No question block is ever placed inline in `requirements.md`.
+The open questions live beside it in `<MISSION_DIR>/open_questions.xml` — one `<open-question id="Short Title">` block per question under a single root, each holding a `<question>` child and, once the recommend sweep has annotated it, `<alternative>`, `<applied-principle>`, `<depends-on>`, `<recommendation>`, and `<one-way-door>` children. No question block is ever placed inline in `requirements.md`.
 
 ## Workflow
 
@@ -81,6 +81,8 @@ It prints one tab-separated line per mission whose scope overlaps this one's, li
 
 **Any of these missions-tool calls that fails** — any non-zero exit, whatever its `Error:` line says — is one condition: **stop the pass here**, before any prune, dedup, new block, or note deletion. Report the fixed line `Review stopped — the missions record could not be read.` first, then below it the call's `Error:` line from stderr, verbatim. Make no commit, and print no still-open list: that is the whole report, and the run ends there.
 
+Then, on every pass, read `AGENTS.md` at the workspace root for how the project's work is checked. Right after that read, follow `${PLUGIN_ROOT}/shared/directed-read-procedure.md` for the directions `AGENTS.md` gives, with every part of the project the mission's goal and requirements reach as its AREA, holding what the directed documents say beside what you hold from `AGENTS.md`. When `AGENTS.md` states no such direction, that read finds nothing to follow. Like the overview, this is context, not a further thing to reconcile: step 3 weighs it for the mission's closing check.
+
 ### 2. Reconcile the existing question set
 
 This is the step that makes the skill loop-aware: the documents have been edited since questions were last raised, so the existing blocks may be stale. Tidy them — but only with evidence, and never by answering:
@@ -95,7 +97,7 @@ Each removal, on either path, is one bare call — no `--option`, since a prune 
 python3 ${PLUGIN_ROOT}/tools/open_questions.py remove <MISSION_DIR> "<Short Title>"
 ```
 
-In that one write the tool deletes the block and strips every block whose embedded pick depended on it — and every block that depended on those in turn — of its `<recommendation>`, `<depends-on>`, and `<applied-principle>` children, keeping its `<alternative>` children, so no `<depends-on>` tag is left naming a removed or stripped block; a stripped block stays in the document as a live question, its alternatives intact, for the next `/recommend-all-open-questions` pass to re-pick. Stripping decides nothing, records nothing under `## Decisions`, and adds nothing to the step-6 report — the committed diff is its record.
+In that one write the tool deletes the block and strips every block whose embedded pick depended on it — and every block that depended on those in turn — of its `<recommendation>`, `<one-way-door>`, `<depends-on>`, and `<applied-principle>` children, keeping its `<alternative>` children, so no `<depends-on>` tag is left naming a removed or stripped block; a stripped block stays in the document as a live question, its alternatives intact, for the next `/recommend-all-open-questions` pass to re-pick. Stripping decides nothing, records nothing under `## Decisions`, and adds nothing to the step-6 report — the committed diff is its record.
 
 You **never** record a decision, fold an answer into `## Decisions`, or otherwise resolve a question here. Recording answers belongs to `/answer-open-question` alone. This step only shapes the question set to match decisions that already exist — removing settled or repeated blocks, and with them the analysis that depended on them.
 
@@ -110,6 +112,8 @@ Now look for questions the documents don't yet capture — paying special attent
 - Does a recorded decision rest on a `## Relevant starting state` fact that no longer holds? Ask it as an ordinary open question, authored below like any other gap and never under step 4's conflict opening, since there is no second entry to rewrite, so that its answer supersedes or confirms the decision through the answer's own rewrite of an entry it plainly supersedes. This is the one place a refreshed starting state is weighed against the decisions: the refresh rewrites none of them.
 
 Add only genuinely new questions — don't re-raise anything already present (you just inventoried them in step 1), and do not invent requirements: only annotate gaps relative to what is already written.
+
+**The closing check.** One gap is looked for on every pass, though nothing written points at it: how the mission's whole, all its work taken together, is checked at its end. It is settled when `requirements.md` says how, or records that the mission needs no such check, or when `AGENTS.md` or a document it directs you to says how a mission's whole is checked. A passage that says only how a single change or task is checked, or only names the checks the project has, does not settle it. When it is not settled and no standing block asks it, raise it as an open question with the `add` call below. Its text asks how the mission's whole is checked at its end, and says that the answer may be that it needs no such check. Never work out such a check yourself, neither in the question's text nor in your report, and never pass over the gap because the mission looks too small for one: whether it needs a check is the answer's to say.
 
 Author each new finding as one `add` call, the question text as its heredoc body (the delimiter is quoted so nothing inside is expanded; pick a delimiter line the question text does not contain):
 
